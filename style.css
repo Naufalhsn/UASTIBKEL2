@@ -1,11 +1,248 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #121212;
-    color: white;
-    text-align: center;
-    padding: 50px;
+/* ==========================================================
+   ANUFEST – style.css
+   Fungsi: semua tampilan halaman (warna, font, layout, animasi)
+   ========================================================== */
+
+/* ---------- 1. VARIABEL WARNA & FONT ----------
+   Ubah di sini kalau mau ganti tema, otomatis kepake semua tempat.
+   Ungu = warna utama, hitam cuma buat kedalaman (bawah & bingkai), putih buat teks & tombol */
+:root {
+  --purple-900: #2a0a5e;   /* ungu paling gelap */
+  --purple-700: #4b1fa8;   /* ungu utama */
+  --purple-500: #8a4dff;   /* ungu terang (glow/aksen) */
+  --black: #08040f;
+  --white: #ffffff;
+
+  --font-display: "Rubik Dirt", "Impact", sans-serif;  /* font bertekstur */
+  --font-body: "DM Sans", system-ui, sans-serif;
 }
 
-h1 {
-    color: #a78bfa;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--white);
+  background: var(--black);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ---------- 2. BACKGROUND ----------
+   Gradasi ungu di atas, turun jadi hitam di bawah (hitam tidak dominan,
+   cuma muncul di bagian bawah). Ditambah tekstur grain biar nggak flat */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse at 20% 10%, var(--purple-700) 0%, transparent 60%),
+    linear-gradient(180deg, var(--purple-900) 0%, #1a0640 55%, var(--black) 100%);
+}
+
+/* Grain / noise halus di atas semuanya (pakai SVG filter, tanpa gambar) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Grid poster buram di belakang (isinya dibuat oleh script.js) */
+.bg-posters {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  padding: 14px;
+  opacity: 0.22;
+  filter: blur(1.5px);
+  /* sisi kiri dipudarkan supaya teks tetap jelas terbaca */
+  -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 60%);
+          mask-image: linear-gradient(90deg, transparent 15%, #000 60%);
+}
+
+/* ---------- 3. NAVBAR ---------- */
+.topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 28px 6vw;
+  z-index: 10;
+}
+
+.topbar__link {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 8px 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+.topbar__link:hover { background: var(--white); color: var(--purple-900); }
+
+/* ---------- 4. LAYOUT UTAMA (hero) ---------- */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(300px, 5fr) 7fr;
+  align-items: center;
+  gap: 40px;
+  padding: 90px 6vw 60px;
+}
+
+/* ---------- 5. TEKS KIRI ---------- */
+.logo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(56px, 8vw, 112px);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+  /* bayangan ungu biar huruf "ngambang" dan makin kerasa teksturnya */
+  text-shadow: 4px 4px 0 var(--purple-500);
+}
+
+.hero__headline {
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 14em;
+  margin-bottom: 16px;
+}
+
+.hero__desc {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 28em;
+  opacity: 0.9;
+  margin-bottom: 36px;
+}
+
+/* ---------- 6. TOMBOL PUTIH "BELI TIKET" ---------- */
+.btn-buy {
+  display: block;
+  width: min(100%, 420px);
+  padding: 17px 24px;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--black);
+  background: var(--white);
+  border-radius: 999px;
+  box-shadow: 0 0 0 0 rgba(138, 77, 255, 0.6);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-buy:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 8px rgba(138, 77, 255, 0.35);
+}
+.btn-buy:focus-visible,
+.topbar__link:focus-visible {
+  outline: 3px solid var(--purple-500);
+  outline-offset: 3px;
+}
+
+/* ---------- 7. KOLASE POSTER KANAN ----------
+   Container pakai aspect-ratio supaya semua poster ikut mengecil rapi di layar kecil.
+   Posisi tiap poster diatur pakai persen (nth-child) */
+.hero__posters {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 8 / 7;
+  justify-self: end;
+}
+
+.poster {
+  position: absolute;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+  background: linear-gradient(160deg, var(--c1), var(--c2));
+  border: 1.5px solid var(--purple-500);
+  box-shadow: 0 0 22px rgba(138, 77, 255, 0.55), 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+.poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster__name {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 2.2vw, 30px);
+  line-height: 1;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+.poster__day {
+  position: relative;
+  font-size: clamp(9px, 1vw, 13px);
+  margin-top: 6px;
+  opacity: 0.85;
+}
+
+/* Posisi 5 poster utama (poster #1 paling besar di tengah) */
+.hero__posters .poster:nth-child(1) { left: 30%; top: 0;   width: 40%; z-index: 2; }
+.hero__posters .poster:nth-child(2) { left: 2%;  top: 8%;  width: 24%; }
+.hero__posters .poster:nth-child(3) { left: 74%; top: 2%;  width: 24%; }
+.hero__posters .poster:nth-child(4) { left: 0;   top: 52%; width: 28%; z-index: 3; }
+.hero__posters .poster:nth-child(5) { left: 72%; top: 46%; width: 28%; z-index: 3; }
+
+/* Satu momen animasi saat halaman dibuka: poster muncul bergantian */
+.hero__posters .poster {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: posterIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 120ms + 200ms);
+}
+@keyframes posterIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Poster di background (versi polos & kecil) */
+.bg-posters .poster {
+  position: static;
+  width: 100%;
+  border: none;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* ---------- 8. RESPONSIVE (HP & tablet) ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 100px;
+    gap: 48px;
+  }
+  .hero__posters { justify-self: center; }
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  .hero__posters .poster { animation: none; opacity: 1; transform: none; }
+  .btn-buy { transition: none; }
 }
