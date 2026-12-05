@@ -9,7 +9,7 @@ Kelompok 2
 5. Muhammad Atha Mirza Izzudine (2606810241)
 
 o Deskripsi project, yang mencakup:
-1. Tema yang dipilih
+1. Tema yang dipilih: Ticketing Event
 2. Gambaran project: apa yang dibuat
 3. Alasan memilih tema tersebut
 4. Masalah yang ingin diselesaikan melalui web app ini
