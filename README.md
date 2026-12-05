@@ -9,10 +9,10 @@ Kelompok 2
 5. Muhammad Atha Mirza Izzudine (2606810241)
 
 o Deskripsi project, yang mencakup:
-1. Tema yang dipilih: Ticketing Event
-2. Gambaran project: apa yang dibuat
-3. Alasan memilih tema tersebut
-4. Masalah yang ingin diselesaikan melalui web app ini
+1. Tema yang dipilih: Ticketing Event (Konser Musik)
+2. Gambaran project: Kami membuat website pemesanan tiket konser musik bernama Konser Anufest yang terdiri dari 5 halaman yang saling terhubung. Lewat website ini, pengunjung bisa melihat deskripsi event konser, melihat harga tiket dan paket bundling, mengisi data diri, membayar lewat QRIS dan langsung mendapatkan E-Ticket digital.
+3. Alasan memilih tema tersebut: 
+4. Masalah yang ingin diselesaikan melalui web app ini:
 5. Cara pembuatan project
 6. Fitur dan tools yang digunakan
 
