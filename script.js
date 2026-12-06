@@ -190,14 +190,29 @@ if (document.getElementById("countDays")) {
     setInterval(hitungMundur, 1000);
 }
 
-// Tombol musik countdown
+
 // Musik countdown
 const musicButton = document.getElementById("musicButton");
 
 if (musicButton) {
     const musik = document.getElementById("countdownMusic");
+    const nextButton = document.getElementById("nextMusic");
+    const prevButton = document.getElementById("prevMusic");
 
-    musik.play();
+    const daftarLagu = [
+        "assets/sanmusik.MP3",
+        "assets/cruelmusik.MP3",
+        "assets/baemusik.MP3",
+        "assets/chapamusik.MP3"
+    ];
+
+    let laguSekarang = 0;
+
+    function putarLagu() {
+        musik.src = daftarLagu[laguSekarang];
+        musik.play();
+        musicButton.textContent = "Pause Musik";
+    }
 
     musicButton.addEventListener("click", function() {
         if (musik.paused) {
@@ -208,4 +223,26 @@ if (musicButton) {
             musicButton.textContent = "Putar Musik";
         }
     });
+
+    nextButton.addEventListener("click", function() {
+        laguSekarang++;
+
+        if (laguSekarang >= daftarLagu.length) {
+            laguSekarang = 0;
+        }
+
+        putarLagu();
+    });
+
+    prevButton.addEventListener("click", function() {
+        laguSekarang--;
+
+        if (laguSekarang < 0) {
+            laguSekarang = daftarLagu.length - 1;
+        }
+
+        putarLagu();
+    });
+
+    putarLagu();
 }
