@@ -191,10 +191,13 @@ if (document.getElementById("countDays")) {
 }
 
 // Tombol musik countdown
+// Musik countdown
 const musicButton = document.getElementById("musicButton");
 
 if (musicButton) {
     const musik = document.getElementById("countdownMusic");
+
+    musik.play();
 
     musicButton.addEventListener("click", function() {
         if (musik.paused) {
