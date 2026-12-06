@@ -85,7 +85,7 @@ if (document.getElementById("confirmPayment")) {
 
     if (!pesanan) {
         alert("Belum ada pesanan.");
-        window.location.href = "beli-tiket.html";
+        window.location.href = "belitiket.html";
     } else {
         document.getElementById("paymentQty").textContent = pesanan.quantity + " tiket";
         document.getElementById("paymentTotal").textContent = rupiah(pesanan.total);
@@ -110,7 +110,7 @@ if (document.getElementById("confirmPayment")) {
 
             sessionStorage.setItem("anufestTicket", JSON.stringify(pesanan));
             sessionStorage.removeItem("anufestOrder");
-            window.location.href = "lihat-tiket.html";
+            window.location.href = "lihattiket.html";
         });
     }
 }
