@@ -1,77 +1,208 @@
-/* ==========================================================
-   ANUFEST – script.js
-   Fungsi: bikin poster band (kolase kanan + background buram)
-   dari satu daftar data, jadi gampang ganti/tambah band.
-   ========================================================== */
 
-/* ---------- 1. DATA BAND ----------
-   name  : nama band (tampil di poster)
-   day   : hari tampil
-   img   : (opsional) path gambar poster asli, misal "img/band1.jpg"
-           kalau kosong, poster pakai gradasi warna (c1 -> c2) sebagai placeholder
-   c1,c2 : warna gradasi placeholder
-
-   5 band pertama = poster utama di kanan (urutan 1 = paling besar di tengah).
-   Sisanya cuma dipakai untuk background buram. */
-const bands = [
-  { name: "Nada Senja",   day: "Headliner",  img: "", c1: "#8a4dff", c2: "#1a0640" },
-  { name: "Kopi Hitam",   day: "Sabtu",      img: "", c1: "#ffffff", c2: "#6a3bd6" },
-  { name: "Langit Malam", day: "Minggu",     img: "", c1: "#4b1fa8", c2: "#08040f" },
-  { name: "Raungan",      day: "Sabtu",      img: "", c1: "#b48cff", c2: "#2a0a5e" },
-  { name: "Fajar Biru",   day: "Minggu",     img: "", c1: "#2a0a5e", c2: "#8a4dff" },
-  { name: "Sore Hari",    day: "Sabtu",      img: "", c1: "#6a3bd6", c2: "#ffffff" },
-  { name: "Gelombang",    day: "Minggu",     img: "", c1: "#08040f", c2: "#4b1fa8" },
-  { name: "Bising Kota",  day: "Sabtu",      img: "", c1: "#8a4dff", c2: "#08040f" },
-  { name: "Lampu Jalan",  day: "Minggu",     img: "", c1: "#d9c6ff", c2: "#4b1fa8" },
-  { name: "Aspal Basah",  day: "Sabtu",      img: "", c1: "#2a0a5e", c2: "#b48cff" }
-];
-
-/* ---------- 2. FUNGSI BIKIN SATU POSTER ----------
-   index dipakai untuk delay animasi muncul bergantian (lihat --i di CSS) */
-function createPoster(band, index) {
-  const el = document.createElement("article");
-  el.className = "poster";
-  el.style.setProperty("--c1", band.c1);
-  el.style.setProperty("--c2", band.c2);
-  el.style.setProperty("--i", index);
-
-  // Kalau ada gambar asli, tampilkan di belakang teks
-  if (band.img) {
-    const img = document.createElement("img");
-    img.src = band.img;
-    img.alt = "Poster " + band.name;
-    el.appendChild(img);
-  }
-
-  const name = document.createElement("h3");
-  name.className = "poster__name";
-  name.textContent = band.name;
-
-  const day = document.createElement("p");
-  day.className = "poster__day";
-  day.textContent = band.day;
-
-  el.append(name, day);
-  return el;
+// Format angka menjadi Rupiah
+function rupiah(angka) {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(angka);
 }
 
-/* ---------- 3. ISI KOLASE POSTER UTAMA (5 band pertama) ---------- */
-const postersBox = document.getElementById("posters");
-bands.slice(0, 5).forEach((band, i) => {
-  postersBox.appendChild(createPoster(band, i));
-});
+// Data harga tiket
+const harga = {
+    regular: 35000,
+    vip: 75000
+};
 
-/* ---------- 4. ISI BACKGROUND BURAM ----------
-   Daftar band diulang-ulang sampai grid penuh */
-const bgBox = document.getElementById("bgPosters");
-for (let i = 0; i < 40; i++) {
-  bgBox.appendChild(createPoster(bands[i % bands.length], 0));
+// Membuat kode unik untuk tiket
+function buatKodeTiket(daftarKode) {
+    let kode;
+
+    do {
+        kode = "ANF-" + Math.floor(1000 + Math.random() * 9000);
+    } while (daftarKode.includes(kode));
+
+    return kode;
 }
 
-/* ---------- 5. TOMBOL BELI TIKET ----------
-   Sekarang cukup link biasa ke beli-tiket.html (diatur di href).
-   Bagian ini disiapkan kalau nanti mau nambah logika, misal cek stok
-   atau simpan pilihan user sebelum pindah halaman. */
-document.getElementById("btnBuy").addEventListener("click", () => {
-  // contoh nanti: console.log("User menuju halaman beli tiket");
-});
+// Halaman beli tiket
+let jumlah = { regular: 0, vip: 0 };
+
+function updatePesanan() {
+    const subtotal = jumlah.regular * harga.regular + jumlah.vip * harga.vip;
+    const biaya = subtotal * 0.05;
+    const total = subtotal + biaya;
+    const banyak = jumlah.regular + jumlah.vip;
+
+    document.getElementById("regularQty").textContent = jumlah.regular;
+    document.getElementById("vipQty").textContent = jumlah.vip;
+    document.getElementById("totalQty").textContent = banyak;
+    document.getElementById("subtotal").textContent = rupiah(subtotal);
+    document.getElementById("fee").textContent = rupiah(biaya);
+    document.getElementById("total").textContent = rupiah(total);
+}
+
+if (document.querySelector(".ticket-page")) {
+    document.querySelectorAll("[data-change]").forEach(function(tombol) {
+        tombol.addEventListener("click", function() {
+            const jenis = tombol.dataset.ticket;
+            jumlah[jenis] += Number(tombol.dataset.change);
+
+            if (jumlah[jenis] < 0) jumlah[jenis] = 0;
+            updatePesanan();
+        });
+    });
+
+    document.getElementById("checkoutButton").addEventListener("click", function() {
+        const banyak = jumlah.regular + jumlah.vip;
+
+        if (banyak === 0) {
+            alert("Pilih tiket terlebih dahulu.");
+            return;
+        }
+
+        const subtotal = jumlah.regular * harga.regular + jumlah.vip * harga.vip;
+        const biaya = subtotal * 0.05;
+
+        const pesanan = {
+            regular: jumlah.regular,
+            vip: jumlah.vip,
+            quantity: banyak,
+            total: subtotal + biaya,
+            status: "Menunggu Pembayaran"
+        };
+
+        sessionStorage.setItem("anufestOrder", JSON.stringify(pesanan));
+        window.location.href = "pembayaran.html";
+    });
+
+    updatePesanan();
+}
+
+// Halaman pembayaran
+if (document.getElementById("confirmPayment")) {
+    const pesanan = JSON.parse(sessionStorage.getItem("anufestOrder"));
+
+    if (!pesanan) {
+        alert("Belum ada pesanan.");
+        window.location.href = "belitiket.html";
+    } else {
+        document.getElementById("paymentQty").textContent = pesanan.quantity + " tiket";
+        document.getElementById("paymentTotal").textContent = rupiah(pesanan.total);
+
+        document.getElementById("confirmPayment").addEventListener("click", function() {
+            pesanan.status = "Berhasil";
+            pesanan.kodeTiket = [];
+
+            for (let i = 0; i < pesanan.regular; i++) {
+                pesanan.kodeTiket.push({
+                    jenis: "Regular",
+                    kode: buatKodeTiket(pesanan.kodeTiket.map(t => t.kode))
+                });
+            }
+
+            for (let i = 0; i < pesanan.vip; i++) {
+                pesanan.kodeTiket.push({
+                    jenis: "VIP",
+                    kode: buatKodeTiket(pesanan.kodeTiket.map(t => t.kode))
+                });
+            }
+
+            sessionStorage.setItem("anufestTicket", JSON.stringify(pesanan));
+            sessionStorage.removeItem("anufestOrder");
+            window.location.href = "lihattiket.html";
+        });
+    }
+}
+
+// Menampilkan kode tiket
+function tampilkanKode(jenis, tiket) {
+    const daftar = tiket.kodeTiket.filter(function(item) {
+        return item.jenis === jenis;
+    });
+
+    if (daftar.length === 0) {
+        return "0 tiket";
+    }
+
+    let hasil = "";
+
+    daftar.forEach(function(item) {
+        hasil += `
+            <div class="ticket-code">
+                <span>1 tiket</span>
+                <b>${item.kode}</b>
+            </div>
+        `;
+    });
+
+    return hasil;
+}
+
+// Halaman tiket saya
+if (document.getElementById("myTickets")) {
+    const tiket = JSON.parse(sessionStorage.getItem("anufestTicket"));
+    const tempat = document.getElementById("myTickets");
+
+    if (tiket) {
+        tempat.innerHTML = `
+            <h2>Pembelian Berhasil!</h2>
+            <p>Status: <b>${tiket.status}</b></p>
+            <p>Total tiket: <b>${tiket.quantity}</b></p>
+
+            <div class="ticket-result">
+                <b>Regular</b>
+                ${tampilkanKode("Regular", tiket)}
+            </div>
+
+            <div class="ticket-result">
+                <b>VIP</b>
+                ${tampilkanKode("VIP", tiket)}
+            </div>
+
+            <h2>Total pembayaran: ${rupiah(tiket.total)}</h2>
+        `;
+    }
+}
+
+// Countdown ke hari acara
+if (document.getElementById("countDays")) {
+    const tanggalAcara = new Date("December 20, 2026 15:00:00").getTime();
+
+    function hitungMundur() {
+        const sisa = tanggalAcara - new Date().getTime();
+
+        if (sisa <= 0) {
+            document.getElementById("countDays").textContent = "00";
+            document.getElementById("countHours").textContent = "00";
+            document.getElementById("countMinutes").textContent = "00";
+            document.getElementById("countSeconds").textContent = "00";
+            return;
+        }
+
+        document.getElementById("countDays").textContent = Math.floor(sisa / 86400000);
+        document.getElementById("countHours").textContent = Math.floor(sisa % 86400000 / 3600000);
+        document.getElementById("countMinutes").textContent = Math.floor(sisa % 3600000 / 60000);
+        document.getElementById("countSeconds").textContent = Math.floor(sisa % 60000 / 1000);
+    }
+
+    hitungMundur();
+    setInterval(hitungMundur, 1000);
+}
+
+// Tombol musik countdown
+const musicButton = document.getElementById("musicButton");
+
+if (musicButton) {
+    const musik = document.getElementById("countdownMusic");
+
+    musicButton.addEventListener("click", function() {
+        if (musik.paused) {
+            musik.play();
+            musicButton.textContent = "Pause Musik";
+        } else {
+            musik.pause();
+            musicButton.textContent = "Putar Musik";
+        }
+    });
+}
