@@ -1,49 +1,42 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ANUFEST – Beli Tiket</title>
-
-  <!-- FONT: Rubik Dirt (judul, ada tekstur kotor/grunge) + DM Sans (teks biasa biar kebaca) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Rubik+Dirt&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANUFEST 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
+    <header>
+        <a class="logo" href="index.html">ANU<span>FEST</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#lineup">Line Up</a>
+            <a href="countdown.html">Countdown</a>
+            <a href="lihattiket.html">Tiket Saya</a>
+        </nav>
+    </header>
 
-  <!-- LAYER BACKGROUND: grid poster band yang diburamkan (diisi otomatis oleh script.js) -->
-  <div class="bg-posters" id="bgPosters" aria-hidden="true"></div>
+    <main>
+        <section class="hero">
+            <p class="tag">MUSIC FESTIVAL 2026</p>
+            <h1>Feel The Music.<br><span>Live The Moment.</span></h1>
+            <p>Festival musik dengan berbagai penampil dan pengalaman yang tidak terlupakan.</p>
+            <p><b>20 Desember 2026 · 15.00 WIB</b><br>Jakarta, Indonesia</p>
+            <a class="button" href="belitiket.html">Beli Tiket</a>
+        </section>
 
-  <!-- NAVBAR ATAS: cuma link masuk di pojok kanan, mirip "Profile" di inspirasi -->
-  <header class="topbar">
-    <a class="topbar__link" href="login.html">Masuk</a>
-  </header>
-
-  <main class="hero">
-
-    <!-- KOLOM KIRI: logo, headline, deskripsi, tombol -->
-    <section class="hero__text">
-      <h1 class="logo">ANUFEST</h1>
-
-      <p class="hero__headline">Tinggal satu langkah lagi ke depan panggung.</p>
-
-      <!-- Tanggal & lokasi: GANTI sesuai info event aslinya -->
-      <p class="hero__desc">
-        20–21 Maret 2027, Jakarta. Tiket terbatas, jangan sampai kehabisan.
-      </p>
-
-      <!-- TOMBOL PUTIH: klik -> pindah ke halaman beli tiket (nanti kita bikin beli-tiket.html) -->
-      <a class="btn-buy" id="btnBuy" href="beli-tiket.html">Beli Tiket</a>
-    </section>
-
-    <!-- KOLOM KANAN: kolase poster band (diisi otomatis oleh script.js) -->
-    <section class="hero__posters" id="posters" aria-label="Line-up ANUFEST"></section>
-
-  </main>
-
-  <script src="script.js"></script>
+        <section id="lineup">
+            <h2>Meet The Artists</h2>
+            <div class="artists">
+                <div><img src="images/sanstatis.png" alt="Sanstatis"><b>SANSTATIS</b></div>
+                <div><img src="images/cruel.png" alt="Cruel"><b>CRUEL</b></div>
+                <div><img src="images/bae.png" alt="Bae"><b>BAE</b></div>
+                <div><img src="images/chapa.png" alt="Charmless Pals"><b>CHARMLESS PALS</b></div>
+            </div>
+        </section>
+    </main>
+    <footer>© 2026 ANUFEST</footer>
 </body>
 </html>
