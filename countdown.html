@@ -8,7 +8,7 @@
     <script src="script.js" defer></script>
 </head>
 <body class="countdown-page">
-    <audio id="countdownMusic" src="assets/sanmusik.MP3" loop></audio>
+    <audio id="countdownMusic" loop></audio>
     <header>
         <a class="logo" href="index.html">ANU<span>FEST</span></a>
         <a href="index.html">Beranda</a>
@@ -24,7 +24,11 @@
             <div><b id="countMinutes">00</b><small>Menit</small></div>
             <div><b id="countSeconds">00</b><small>Detik</small></div>
         </div>
-        <button class="button" id="musicButton">Putar Musik</button>
+        <div class="music-control">
+            <button id="prevMusic">Previous</button>
+            <button id="musicButton">Pause Musik</button>
+            <button id="nextMusic">Next Lagu</button>
+        </div>
     </main>
     <footer>20 Desember 2026 · Jakarta, Indonesia</footer>
 </body>
