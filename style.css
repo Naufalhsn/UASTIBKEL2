@@ -243,6 +243,20 @@ h1 {
     color: #777;
 }
 
+.music-control {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px;
+}
+
+.music-control button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
 footer {
     text-align: center;
     padding: 25px;
