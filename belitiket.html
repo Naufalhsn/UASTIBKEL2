@@ -1,1 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beli Tiket - ANUFEST</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="ticket-page">
+    <header>
+        <a class="logo" href="index.html">ANU<span>FEST</span></a>
+        <a href="index.html">Kembali</a>
+    </header>
+
+    <main class="narrow">
+        <h1>Beli Tiket</h1>
+        <p>Pilih jumlah tiket yang ingin dibeli.</p>
+
+        <section class="ticket-option">
+            <div>
+                <h2>Regular</h2>
+                <p>Akses masuk area festival</p>
+                <strong>Rp35.000 / tiket</strong>
+            </div>
+            <div class="quantity">
+                <button data-change="-1" data-ticket="regular">−</button>
+                <span id="regularQty">0</span>
+                <button data-change="1" data-ticket="regular">+</button>
+            </div>
+        </section>
+
+        <section class="ticket-option">
+            <div>
+                <h2>VIP</h2>
+                <p>Akses area VIP dan fasilitas khusus</p>
+                <strong>Rp75.000 / tiket</strong>
+            </div>
+            <div class="quantity">
+                <button data-change="-1" data-ticket="vip">−</button>
+                <span id="vipQty">0</span>
+                <button data-change="1" data-ticket="vip">+</button>
+            </div>
+        </section>
+
+        <section class="summary">
+            <h2>Ringkasan Pesanan</h2>
+            <p>Jumlah tiket: <b id="totalQty">0</b></p>
+            <p>Subtotal: <b id="subtotal">Rp0</b></p>
+            <p>Biaya layanan (5%): <b id="fee">Rp0</b></p>
+            <h2>Total: <span id="total">Rp0</span></h2>
+            <button class="button full" id="checkoutButton">Lanjut Pembayaran</button>
+        </section>
+    </main>
+    <footer>© 2026 ANUFEST</footer>
+</body>
+</html>
 
