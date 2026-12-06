@@ -211,16 +211,16 @@ if (musicButton) {
     function putarLagu() {
         musik.src = daftarLagu[laguSekarang];
         musik.play();
-        musicButton.textContent = "Pause Musik";
+        musicButton.textContent = "Pause Music";
     }
 
     musicButton.addEventListener("click", function() {
         if (musik.paused) {
             musik.play();
-            musicButton.textContent = "Pause Musik";
+            musicButton.textContent = "Pause Music";
         } else {
             musik.pause();
-            musicButton.textContent = "Putar Musik";
+            musicButton.textContent = "Play Music";
         }
     });
 
