@@ -56,7 +56,7 @@ main {
     margin: 45px auto;
 }
 
-.hero {
+.banner {
     background: white;
     padding: 65px 8%;
     border-radius: 18px;
@@ -76,7 +76,7 @@ h1 {
     margin: 12px 0;
 }
 
-.hero p {
+.banner p {
     margin: 15px 0;
     max-width: 550px;
 }
