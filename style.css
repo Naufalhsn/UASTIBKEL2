@@ -257,6 +257,15 @@ h1 {
     cursor: pointer;
 }
 
+.artists img {
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.artists img:hover {
+    transform: scale(1.05);
+}
+
 footer {
     text-align: center;
     padding: 25px;
