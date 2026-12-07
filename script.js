@@ -42,7 +42,7 @@ function updatePesanan() {
     document.getElementById("total").textContent = rupiah(total);
 }
 
-if (document.querySelector(".ticket-page")) {
+if (document.querySelector(".ticketPage")) {
     document.querySelectorAll("[data-change]").forEach(function(tombol) {
         tombol.addEventListener("click", function() {
             const jenis = tombol.dataset.ticket;
