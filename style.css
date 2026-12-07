@@ -128,25 +128,25 @@ h1 {
     margin-bottom: 20px;
 }
 
-.ticket-option, .summary {
+.ticketOption, .summary {
     background: white;
     padding: 22px;
     border-radius: 12px;
     margin: 18px 0;
 }
 
-.ticket-option {
+.ticketOption {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
 }
 
-.ticket-option h2, .summary h2 {
+.ticketOption h2, .summary h2 {
     margin-bottom: 6px;
 }
 
-.ticket-option p, .muted {
+.ticketOption p, .muted {
     color: #777;
     font-size: 14px;
 }
@@ -193,7 +193,7 @@ h1 {
     border-radius: 10px;
 }
 
-.ticket-result {
+.ticketResult {
     border-left: 5px solid #8252cf;
     background: #f5f0fc;
     padding: 15px;
@@ -201,7 +201,7 @@ h1 {
     border-radius: 7px;
 }
 
-.ticket-code {
+.ticketCode {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -210,7 +210,7 @@ h1 {
     border-top: 1px solid #ddd;
 }
 
-.ticket-code b {
+.ticketCode b {
     color: #7546b8;
 }
 
@@ -243,14 +243,14 @@ h1 {
     color: #777;
 }
 
-.music-control {
+.musicControl {
     display: flex;
     justify-content: center;
     gap: 10px;
     margin: 20px;
 }
 
-.music-control button {
+.musicControl button {
     padding: 10px 15px;
     border: none;
     border-radius: 20px;
