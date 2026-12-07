@@ -8,12 +8,48 @@ Kelompok 2
 4. Muhammad Naufal Ihsan (2606810273)
 5. Muhammad Atha Mirza Izzudine (2606810241)
 
-o Deskripsi project, yang mencakup:
-1. Tema yang dipilih: Ticketing Event (Konser Musik)
-2. Gambaran project: Kami membuat website pemesanan tiket konser musik bernama Konser Anufest yang terdiri dari 5 halaman yang saling terhubung. Lewat website ini, pengunjung bisa melihat deskripsi event konser, melihat harga tiket dan paket bundling, membayar lewat QRIS dan langsung mendapatkan E-Ticket digital.
-3. Alasan memilih tema tersebut: Kami memilih tema pemesanan tiket konser karena sangat dekat dengan bidang studi kami di Program Studi Produksi Media, di mana penyelenggaraan pertunjukan musik dan acara hiburan membutuhkan pengelolaan distribusi tiket yang rapi dan praktis.
-4. Masalah yang ingin diselesaikan melalui web app ini: 
-5. Cara pembuatan project
-6. Fitur dan tools yang digunakan
+Deskripsi project, yang mencakup:
+1. Tema yang dipilih: 
+  Ticketing Event (Konser Musik (ANUFEST))
 
+2. Gambaran project: 
+  Kami membuat website pemesanan tiket konser musik bernama Konser Anufest yang terdiri dari 5 halaman yang saling terhubung. Lewat website ini, pengunjung bisa melihat deskripsi event konser, melihat harga tiket dan paket bundling, membayar lewat QRIS dan langsung mendapatkan E-Ticket digital.
+
+3. Alasan memilih tema tersebut: 
+  Kami memilih tema pemesanan tiket konser karena sangat dekat dengan bidang studi kami di Program Studi Produksi Media, di mana penyelenggaraan pertunjukan musik dan acara hiburan membutuhkan pengelolaan distribusi tiket yang rapi dan praktis.
+
+4. Masalah yang ingin diselesaikan melalui web app ini: 
+  Beberapa masalah yang ingin kami coba atasi melalui website ini adalah:
+  a. Proses pemesanan tiket yang masih dapat dilakukan secara manual sehingga kurang praktis bagi calon pengunjung.
+  b. Kesulitan dalam mengetahui informasi Line Up Band dan harga tiket.
+  c. Perhitungan total pembayaran yang berpotensi menimbulkan kesalahan jika dilakukan secara manual.
+  d. Kebutuhan akan bukti pembelian tiket digital yang mudah diakses oleh pengunjung.
+
+5. Cara pembuatan project
+  Project ini dibuat menggunakan tiga bahasa pemrograman utama, yaitu HTML, CSS, dan JavaScript.
+  HTML: Digunakan untuk membuat struktur dan isi setiap halaman website, seperti navigasi, informasi konser, pilihan tiket, ringkasan pembayaran, dan tampilan E-Ticket.
+  CSS: Digunakan untuk mengatur desain website, mulai dari warna, jenis dan ukuran font, tata letak, jarak antar elemen, hingga tampilan tombol dan gambar.
+  JavaScript: Digunakan untuk membuat website menjadi interaktif, seperti mengatur jumlah tiket, menghitung total pembayaran, membuat kode unik tiket, menyimpan data pesanan, menjalankan countdown, dan mengatur pemutaran musik.
+
+7. Fitur dan tools yang digunakan
+  a. Fitur
+    - Halaman Utama: Menampilkan informasi acara, tanggal konser, lokasi, dan daftar penampil (Line Up).
+    - Pembelian Tiket: Memungkinkan pengunjung memilih jenis tiket Regular dan VIP serta mengatur jumlah tiket.
+    - Ringkasan Pesanan: Menampilkan jumlah tiket, subtotal, biaya layanan sebesar 5%, dan total pembayaran secara otomatis.
+    - Pembayaran QRIS: Menampilkan gambar QRIS sebagai media pembayaran dalam simulasi website.
+    - E-Ticket Digital: Menampilkan status pembelian, total tiket, dan kode unik berbeda untuk setiap tiket.
+    - Countdown Acara: Menampilkan hitung mundur menuju tanggal dan waktu penyelenggaraan konser.
+    - Music Player: Memungkinkan pengunjung memutar, menjeda, serta mengganti lagu pada halaman countdown. Selain itu, musik penampil dapat diputar ketika kursor diarahkan ke poster pada halaman utama.
+
+  b. Tools
+    - HTML5: Untuk menyusun struktur halaman website.
+    - CSS3: Untuk mendesain dan mengatur tampilan website.
+    - JavaScript: Untuk mengatur fungsi dan interaksi website.
+    - Google Fonts: Untuk menggunakan font Poppins dan Fredoka.
+    - Visual Studio Code: Sebagai code editor untuk menulis dan mengelola kode program.
+    - Web Browser: Untuk menjalankan dan menguji website.
+    - Session Storage: Untuk menyimpan data pesanan dan tiket sementara di browser.
+    - Foto dan File MP3: Sebagai aset pendukung untuk fitur pembayaran, poster band dan musik.
+
+    
 Cara menjalankan website (buka index.html, atau link demo jika di-deploy)
