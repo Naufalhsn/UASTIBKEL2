@@ -57,4 +57,7 @@ Project ini dibuat menggunakan tiga bahasa pemrograman utama, yaitu HTML, CSS, d
 - **Git dan GitHub:** kolaborasi kode kelompok
 - **Foto dan File MP3:** Sebagai aset pendukung untuk fitur pembayaran, poster band, dan musik.
 
-Cara menjalankan website (buka index.html, atau link demo jika di-deploy)
+### Cara Menjalankan Website
+1. Akses website langsung lewat link demo: https://naufalhsn.github.io/UASTIBKEL2/
+2. Atau, download/clone repositori dari GitHub (Naufalhsn/UASTIBKEL2), lalu buka file index.html dengan browser (misalnya Google Chrome).
+3. Dari halaman utama, ikuti alur lewat menu di website: countdown, beli tiket, pembayaran, lalu E-Ticket.
