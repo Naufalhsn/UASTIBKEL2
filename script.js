@@ -129,7 +129,7 @@ function tampilkanKode(jenis, tiket) {
 
     daftar.forEach(function(item) {
         hasil += `
-            <div class="ticket-code">
+            <div class="ticketCode">
                 <span>1 tiket</span>
                 <b>${item.kode}</b>
             </div>
@@ -150,12 +150,12 @@ if (document.getElementById("myTickets")) {
             <p>Status: <b>${tiket.status}</b></p>
             <p>Total tiket: <b>${tiket.quantity}</b></p>
 
-            <div class="ticket-result">
+            <div class="ticketResult">
                 <b>Regular</b>
                 ${tampilkanKode("Regular", tiket)}
             </div>
 
-            <div class="ticket-result">
+            <div class="ticketResult">
                 <b>VIP</b>
                 ${tampilkanKode("VIP", tiket)}
             </div>
