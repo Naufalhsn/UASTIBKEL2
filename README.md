@@ -54,6 +54,7 @@ Project ini dibuat menggunakan tiga bahasa pemrograman utama, yaitu HTML, CSS, d
 - **Visual Studio Code:** Sebagai code editor untuk menulis dan mengelola kode program.
 - **Web Browser:** Untuk menjalankan dan menguji website.
 - **Session Storage:** Untuk menyimpan data pesanan dan tiket sementara di browser.
+- **Git dan GitHub:** kolaborasi kode kelompok
 - **Foto dan File MP3:** Sebagai aset pendukung untuk fitur pembayaran, poster band, dan musik.
 
 Cara menjalankan website (buka index.html, atau link demo jika di-deploy)
