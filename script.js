@@ -246,3 +246,21 @@ if (musicButton) {
 
     putarLagu();
 }
+
+// Musik saat poster di-hover
+const poster = document.querySelectorAll(".artists img");
+const artistMusic = document.getElementById("artistMusic");
+
+if (artistMusic) {
+    poster.forEach(function(gambar) {
+        gambar.addEventListener("mouseenter", function() {
+            artistMusic.src = gambar.dataset.music;
+            artistMusic.play();
+        });
+    });
+
+    document.querySelector(".artists").addEventListener("mouseleave", function() {
+        artistMusic.pause();
+        artistMusic.currentTime = 0;
+    });
+}
