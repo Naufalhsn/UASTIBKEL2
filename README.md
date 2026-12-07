@@ -13,7 +13,7 @@
 ## Deskripsi Project
 
 ### 1. Tema yang Dipilih
-Ticketing Event (Konser Musik – ANUFEST).
+Ticketing Event (Konser Musik – THE GREATEST FEST OF ALL TIME - ANUFEST).
 
 ### 2. Gambaran Project
 Kami membuat website pemesanan tiket konser musik bernama Konser ANUFEST yang terdiri dari 5 halaman yang saling terhubung. Melalui website ini, pengunjung dapat melihat deskripsi event konser, informasi Line Up, harga tiket, memilih jenis dan jumlah tiket, melakukan simulasi pembayaran melalui QRIS, serta mendapatkan E-Ticket digital setelah melakukan konfirmasi pembayaran.
