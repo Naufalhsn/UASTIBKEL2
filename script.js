@@ -1,4 +1,3 @@
-
 // Format angka menjadi Rupiah
 function rupiah(angka) {
     return new Intl.NumberFormat("id-ID", {
